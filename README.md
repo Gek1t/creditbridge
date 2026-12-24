@@ -15,6 +15,15 @@ No centralized SaaS platform solves this cleanly because **each university indep
 
 ---
 
+## Live Production Deployment (Two Independent HTTPS Origins)
+
+- **Site 1 — CreditBridge Student Workbench (GitHub Pages)**: `https://gek1t.github.io/creditbridge/`
+  - Network URL: `https://gek1t.github.io/creditbridge/creditbridge_workbench`
+- **Site 2 — Northbridge Institute of Technology Transfer Desk (Vercel)**: `https://northbridge-registrar.vercel.app/`
+  - Network URL: `https://northbridge-registrar.vercel.app/northbridge_registrar`
+
+---
+
 ## Repository Layout
 
 ```text

@@ -22,7 +22,7 @@
     },
 
     "link_labels": {
-        "http://localhost:8081/northbridge_registrar": "Northbridge Institute of Technology Registrar"
+        "https://northbridge-registrar.vercel.app/northbridge_registrar": "Northbridge Institute of Technology Registrar"
     },
 
     "commondefs": {
@@ -106,7 +106,7 @@ How to work:
                 "website_unstage_transfer_course",
                 "website_undo_last_change",
                 "petition_registrar",
-                "http://localhost:8081/northbridge_registrar"
+                "https://northbridge-registrar.vercel.app/northbridge_registrar"
             ]
         },
         {

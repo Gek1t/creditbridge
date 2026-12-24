@@ -9,8 +9,8 @@ export const DEGREE_BLUEPRINT = {
   partnerDirectory: {
     northbridge: {
       name: "Northbridge Institute of Technology — Transfer Articulation Desk",
-      url: "http://localhost:8081/",
-      networkUrl: "http://localhost:8081/northbridge_registrar",
+      url: "https://northbridge-registrar.vercel.app/",
+      networkUrl: "https://northbridge-registrar.vercel.app/northbridge_registrar",
       note: "Independent university registrar peer publishing live CS/AI catalog and deterministic syllabus articulation rules.",
     },
   },
