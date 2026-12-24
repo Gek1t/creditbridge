@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "northbridge_registrar"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

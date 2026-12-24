@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northbridge Institute of Technology — Transfer Articulation &amp; Course Desk</title>
+  <meta name="description" content="Official-style demonstration university registrar desk publishing machine-readable course catalogs and deterministic credit equivalency rules on the Open Agentic Web.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="uni-header">
+    <div class="uni-header-inner">
+      <div class="uni-brand">
+        <span class="uni-crest" aria-hidden="true">NIT</span>
+        <div>
+          <p class="uni-kicker">Open Agentic Web Peer · Independent University Origin</p>
+          <h1>Northbridge Institute of Technology — Transfer Articulation Desk</h1>
+        </div>
+      </div>
+      <div class="uni-meta">
+        <span class="bridge-pill">Bridge Actions: 2 Public Reads (*)</span>
+        <a href="#assistant" class="btn-primary-link">Open Registrar Assistant</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="uni-main">
+    <section class="uni-banner" aria-label="Registrar Policy Notice">
+      <div>
+        <h2>Computer Science &amp; Engineering Transfer Articulation Catalog (2026–2027)</h2>
+        <p id="residency-policy">At least 50% of 300/400-level major credits must be completed in residence; external courses transfer as credit only and do not alter Northbridge GPA. External student workbenches can query this desk across origins without sending student names, IDs, or transcripts.</p>
+      </div>
+      <dl class="policy-facts">
+        <div><dt>Office Hours</dt><dd id="registrar-hours">Mon–Fri 09:00–16:30 EST</dd></div>
+        <div><dt>Credit Scales</dt><dd>1 US cr = 2.0 ECTS = 4.0 UK CATS</dd></div>
+        <div><dt>Direct Match Floor</dt><dd>≥ 60% Core Topic Overlap + Lab Parity</dd></div>
+        <div><dt>Catalog Scope</dt><dd>Synthetic Demo (12 CS/AI Courses)</dd></div>
+      </dl>
+    </section>
+
+    <div class="uni-grid">
+      <section class="uni-col-main" aria-labelledby="catalog-heading">
+        <div class="section-bar">
+          <h2 id="catalog-heading">Articulated Course Catalog</h2>
+          <div class="catalog-controls">
+            <input id="catalog-search" type="search" placeholder="Filter by code, title, or topic (e.g. WAL, Raft, trees)..." aria-label="Filter courses">
+            <div class="track-tabs" role="group" aria-label="Filter by curriculum track">
+              <button type="button" class="tab-btn active" data-track="ALL" aria-pressed="true">All</button>
+              <button type="button" class="tab-btn" data-track="Foundations" aria-pressed="false">Foundations</button>
+              <button type="button" class="tab-btn" data-track="Core" aria-pressed="false">Core</button>
+              <button type="button" class="tab-btn" data-track="Systems" aria-pressed="false">Systems</button>
+              <button type="button" class="tab-btn" data-track="AI &amp; Data" aria-pressed="false">AI &amp; Data</button>
+            </div>
+          </div>
+        </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </section>
+
+      <aside class="uni-col-side">
+        <section class="panel" aria-labelledby="checker-heading">
+          <h2 id="checker-heading">Zero-Key Equivalency Checker</h2>
+          <p class="panel-lead">Runs Northbridge's exact deterministic articulation rules locally in your browser — identical to what peer sites invoke via the cross-origin Action Bridge.</p>
+          <form id="equivalency-form" class="uni-form">
+            <label>External Course Title
+              <input id="eval-title" type="text" value="Algorithms &amp; Data Structures" required>
+            </label>
+            <div class="form-row">
+              <label>Credit System
+                <select id="eval-system">
+                  <option value="ECTS" selected>ECTS (2:1)</option>
+                  <option value="US_SEMESTER">US Semester (1:1)</option>
+                  <option value="UK_CATS">UK CATS (4:1)</option>
+                  <option value="QUARTER">US Quarter (1.5:1)</option>
+                </select>
+              </label>
+              <label>Credits
+                <input id="eval-credits" type="number" step="0.5" min="0.5" max="60" value="8" required>
+              </label>
+            </div>
+            <label>Target Northbridge Course
+              <select id="eval-target"></select>
+            </label>
+            <label>Syllabus Topics (comma-separated)
+              <textarea id="eval-topics" rows="3" required>trees, hash tables, graph traversal, shortest paths, dynamic programming, asymptotic analysis</textarea>
+            </label>
+            <label class="checkbox-row">
+              <input id="eval-lab" type="checkbox" checked> Includes graded lab / programming practicum
+            </label>
+            <p id="eval-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn-primary">Run Deterministic Check</button>
+          </form>
+          <div id="eval-result" class="eval-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="bookmark-heading">
+          <div class="panel-head-inline">
+            <h2 id="bookmark-heading">Bookmarked Courses</h2>
+            <span id="bookmark-count" class="count-pill">1</span>
+          </div>
+          <ul id="bookmark-list" class="bookmark-list"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="advisory-heading">
+          <h2 id="advisory-heading">Issue Non-Binding Advisory Summary</h2>
+          <p class="panel-lead">Generates a stamped preliminary summary in browser memory (demo only). Agent requests always require explicit browser confirmation first.</p>
+          <form id="advisory-form" class="uni-form">
+            <label>Northbridge Target Course
+              <select id="adv-course"></select>
+            </label>
+            <label>External Course Title
+              <input id="adv-external" type="text" value="INF-204 Algorithms &amp; Complexity" required>
+            </label>
+            <div class="form-row">
+              <label>Credit System
+                <select id="adv-system">
+                  <option value="ECTS" selected>ECTS</option>
+                  <option value="US_SEMESTER">US Semester</option>
+                  <option value="UK_CATS">UK CATS</option>
+                  <option value="QUARTER">US Quarter</option>
+                </select>
+              </label>
+              <label>Credits
+                <input id="adv-credits" type="number" step="0.5" min="0.5" max="60" value="7.5" required>
+              </label>
+            </div>
+            <p id="advisory-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn-secondary-solid">Generate Advisory Receipt</button>
+          </form>
+          <div id="advisory-list" class="advisory-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Northbridge Transfer Registrar</h2>
+      <p>Query course prerequisites, evaluate external syllabus equivalency against Northbridge rules, bookmark courses, or request a non-binding advisory receipt.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="uni-footer">
+    <p>Northbridge Institute of Technology Transfer Desk · Open Agentic Web MVP Profile 0.3 · Published files: <code>agent-manifest.json</code>, <code>northbridge_registrar.network.json</code>, <code>bridge/action-bridge.html</code>. Synthetic demonstration data.</p>
+  </footer>
+</body>
+</html>

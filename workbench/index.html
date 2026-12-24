@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreditBridge — Cross-University Credit Transfer &amp; Prerequisite DAG Workbench</title>
+  <meta name="description" content="Open Agentic Web student workbench that keeps transcripts and GPA strictly in the browser while querying independent university registrar peers across origins after explicit consent.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="cb-header">
+    <div class="cb-header-inner">
+      <div class="cb-brand">
+        <span class="cb-mark" aria-hidden="true">CB</span>
+        <div>
+          <p class="cb-kicker">Open Agentic Web · Federated Degree &amp; Transfer Blueprint</p>
+          <h1>CreditBridge</h1>
+        </div>
+      </div>
+      <div class="cb-controls">
+        <label class="scenario-wrap">
+          <span>Scenario</span>
+          <select id="scenario-select" aria-label="Choose preset transfer scenario"></select>
+        </label>
+        <button id="undo-btn" type="button" class="btn-header-ghost" disabled>Undo (0)</button>
+        <a href="#assistant" class="btn-header-primary">Ask Agent Mesh</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cb-main">
+    <section class="kpi-strip" aria-label="Live Degree Audit Metrics">
+      <div class="kpi-cell">
+        <span class="kpi-label">Transferable Credits</span>
+        <strong id="kpi-transfer" class="kpi-value">8 / 20 US cr</strong>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Degree Progress</span>
+        <strong id="kpi-progress" class="kpi-value">42% (19/45 cr)</strong>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Unlocked Next Courses</span>
+        <strong id="kpi-unlocked" class="kpi-value">4 courses</strong>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Plan Revision</span>
+        <strong id="kpi-version" class="kpi-value">v1</strong>
+      </div>
+    </section>
+
+    <div class="diff-bar" role="status" aria-live="polite">
+      <span class="diff-tag">PLAN LOG</span>
+      <span id="diff-banner-text">Loaded default ECTS Exchange blueprint.</span>
+      <span class="partner-link-inline">Linked Peer: <a id="partner-northbridge-link" href="http://localhost:8081/" target="_blank" rel="noopener noreferrer">Northbridge Institute of Technology Registrar</a></span>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="dag-column" aria-labelledby="dag-heading">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="dag-heading">Interactive Prerequisite &amp; Credit Transfer DAG</h2>
+              <p class="panel-lead">Click any course node to inspect syllabus topics, toggle home transcript completion, or trace which upper-level courses unlock when external transfers pass lab &amp; topic rules.</p>
+            </div>
+            <div class="dag-legend" aria-label="Course status legend">
+              <span class="leg leg-home">Home Completed</span>
+              <span class="leg leg-transfer">Verified Transfer</span>
+              <span class="leg leg-warn">Conditional / Gap</span>
+              <span class="leg leg-open">Unlocked Next</span>
+              <span class="leg leg-locked">Prereq Locked</span>
+            </div>
+          </div>
+          <div class="dag-stage">
+            <svg id="dag-svg" viewBox="0 0 920 434" role="img" aria-label="Degree prerequisite dependency graph"></svg>
+          </div>
+          <div id="node-inspector" class="node-inspector" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Staged External Transfer Plan</h2>
+          <div class="table-wrap">
+            <table class="staged-table">
+              <thead>
+                <tr>
+                  <th>External Course</th>
+                  <th>Target</th>
+                  <th>Converted Credit</th>
+                  <th>Deterministic Verdict</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="staged-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel vault-panel" aria-labelledby="vault-heading">
+          <div class="panel-head-row">
+            <h2 id="vault-heading">Private Transcript Vault (Local-Only)</h2>
+            <span class="shield-badge">0 PII Egress</span>
+          </div>
+          <p id="privacy-guarantee-text" class="panel-lead">Your name, student ID, GPA, and notes stay strictly in browser memory. When contacting a university registrar peer across origins, only anonymized course codes and topic keywords cross the consent card.</p>
+          <div class="vault-grid">
+            <label>Student Name (Demo)
+              <input id="vault-name" type="text">
+            </label>
+            <label>Student ID
+              <input id="vault-id" type="text">
+            </label>
+            <label>Home GPA
+              <input id="vault-gpa" type="text">
+            </label>
+            <label>Private Advisor Notes
+              <input id="vault-notes" type="text">
+            </label>
+          </div>
+          <div class="egress-preview">
+            <p class="egress-label">Outbound Peer Query Preview (&lt; 140 chars, anonymized):</p>
+            <code id="peer-query-preview"></code>
+            <p id="pii-blocked-summary" class="pii-blocked-note"></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="stage-heading">
+          <h2 id="stage-heading">Stage External Course Transfer</h2>
+          <form id="stage-form" class="cb-form">
+            <div class="form-row">
+              <label>Target Home Course
+                <select id="stage-target"></select>
+              </label>
+              <label>External Code
+                <input id="stage-ext-code" type="text" value="DB-302" required>
+              </label>
+            </div>
+            <label>External Course Title
+              <input id="stage-ext-title" type="text" value="Relational Databases &amp; Storage Engines" required>
+            </label>
+            <div class="form-row">
+              <label>Credit System
+                <select id="stage-system">
+                  <option value="ECTS" selected>ECTS (2:1 US)</option>
+                  <option value="US_SEMESTER">US Semester (1:1)</option>
+                  <option value="UK_CATS">UK CATS (4:1 US)</option>
+                  <option value="QUARTER">US Quarter (1.5:1)</option>
+                </select>
+              </label>
+              <label>Credits
+                <input id="stage-credits" type="number" step="0.5" min="0.5" max="60" value="8" required>
+              </label>
+            </div>
+            <label>Syllabus Topics (comma-separated)
+              <textarea id="stage-topics" rows="2" required>relational algebra, sql, b-tree indexing, query optimization, acid transactions, write-ahead logging</textarea>
+            </label>
+            <label class="checkbox-row">
+              <input id="stage-lab" type="checkbox" checked> Includes graded lab / project component
+            </label>
+            <p id="stage-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn-primary">Stage Transfer &amp; Recompute DAG</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="petition-heading">
+          <h2 id="petition-heading">Lock Transfer Petition Packet</h2>
+          <p class="panel-lead">Freezes the current staged transfer blueprint with a deterministic integrity digest in browser memory. Irreversible agent calls always open a confirmation dialog first.</p>
+          <form id="petition-form" class="cb-form">
+            <label>Target Enrollment Term
+              <input id="petition-term" type="text" value="Fall 2027" required>
+            </label>
+            <p id="petition-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn-outline-dark">Lock &amp; Stamp Petition Packet</button>
+          </form>
+          <div id="petition-list" class="petition-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">CreditBridge 2-Agent Mesh (Neuro SAN in Browser)</h2>
+      <p>Ask <strong>credit_advisor</strong> to audit prerequisite unlocks, stage or undo transfer courses, query the independent <strong>Northbridge Registrar</strong> peer across origins after your consent, or hand off to <strong>petition_registrar</strong> to lock your transfer packet.</p>
+      <p class="assistant-note">Your chat messages and non-private blueprint state go only to the LLM provider you choose below. Private vault identifiers remain local, and irreversible petition locking requires your explicit confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the interactive DAG and transfer simulator above without an API key.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cb-footer">
+    <p>CreditBridge · Open Agentic Web Challenge (MVP Profile 0.3) · Zero-backend static browser runtime + reusable <code>uni-desk-kit</code> generator · Synthetic demonstration curriculum data.</p>
+  </footer>
+</body>
+</html>

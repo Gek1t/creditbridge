@@ -1,0 +1,42 @@
+{
+  "networkName": "alpen_poly_registrar",
+  "themePrimary": "#0f4c5c",
+  "institution": {
+    "name": "Alpen Polytechnic Zurich (Demo)",
+    "shortCode": "APZ",
+    "department": "Department of Informatics",
+    "contactEmail": "articulation-demo@alpen-poly.example"
+  },
+  "courses": [
+    {
+      "code": "INF 201",
+      "title": "Algorithms & Graph Theory",
+      "level": 200,
+      "track": "Core",
+      "usCredits": 4,
+      "ectsEquivalent": 8,
+      "hasLab": true,
+      "minTransferGrade": "B-",
+      "prerequisites": [],
+      "requiredTopics": ["trees", "hash tables", "graph traversal", "shortest paths", "dynamic programming"],
+      "electiveTopics": ["network flow", "amortized analysis"],
+      "termOffered": "Fall",
+      "summary": "Core algorithmic design, shortest paths, dynamic programming, and complexity proofs."
+    },
+    {
+      "code": "INF 310",
+      "title": "Systems Programming & OS",
+      "level": 300,
+      "track": "Systems",
+      "usCredits": 4,
+      "ectsEquivalent": 8,
+      "hasLab": true,
+      "minTransferGrade": "B-",
+      "prerequisites": ["INF 201"],
+      "requiredTopics": ["processes and threads", "synchronization", "virtual memory", "file systems"],
+      "electiveTopics": ["posix", "rust", "c"],
+      "termOffered": "Spring",
+      "summary": "Concurrency primitives, virtual memory management, and POSIX filesystem architecture."
+    }
+  ]
+}

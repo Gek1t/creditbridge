@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "creditbridge_workbench",
+      "front_man": "credit_advisor",
+      "aliases": [
+        "creditbridge_workbench",
+        "credit_advisor"
+      ],
+      "url": "creditbridge_workbench"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "brand": "Northbridge Transfer Registrar",
+  "networks": [
+    {
+      "name": "northbridge_registrar",
+      "front_man": "registrar_desk",
+      "hocon": "./northbridge_registrar.network.json",
+      "description": "Look up Northbridge CS/AI courses and credit-conversion rules, verify external syllabus equivalency, bookmark courses, or request a non-binding advisory receipt.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "credit-transfer",
+        "registrar"
+      ],
+      "sample_queries": [
+        "Does an 8-ECTS Algorithms course covering trees, hash tables, graph traversal, shortest paths, dynamic programming, and asymptotic analysis with a lab match CS 201?",
+        "Bookmark CS 320 for my transfer plan.",
+        "Issue a non-binding advisory receipt for INF-204 Algorithms & Complexity (7.5 ECTS) mapped to CS 201.",
+        "Can you waive the residency rule for CS 490 and submit my official university enrollment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Independent university catalog desk; shares public read-only catalog and equivalency checks with any Open Agentic Website via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northbridge_registrar",
+    "front_man": "registrar_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northbridge_registrar",
+        "front_man": "registrar_desk",
+        "aliases": [
+          "northbridge_registrar",
+          "registrar_desk"
+        ],
+        "url": "northbridge_registrar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog_state",
+      "check_course_equivalency",
+      "bookmark_course",
+      "issue_advisory_letter"
+    ]
+  }
+}

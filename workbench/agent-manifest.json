@@ -1,0 +1,86 @@
+{
+  "brand": "CreditBridge",
+  "networks": [
+    {
+      "name": "creditbridge_workbench",
+      "front_man": "credit_advisor",
+      "hocon": "./creditbridge_workbench.network.json",
+      "description": "Audit degree prerequisites on an interactive DAG, stage or undo external transfer courses, verify live equivalencies with Northbridge Registrar after consent, and lock a signed local transfer petition.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "credit-transfer",
+        "privacy-first"
+      ],
+      "sample_queries": [
+        "Audit my current transfer plan and tell me which upper-level courses are unlocked next.",
+        "Ask Northbridge Registrar whether an 8-ECTS Database course covering relational algebra, SQL, B-tree indexing, query optimization, ACID transactions, and write-ahead logging with a lab matches CS 320.",
+        "Stage DB-302 Relational Databases (8 ECTS, lab included) for CS 320, then undo it if needed.",
+        "Lock my transfer petition packet for Fall 2027.",
+        "Can you log into my university registrar portal and submit my official GPA transcript?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the university registrar origins listed in allowed_peers after explicit visitor consent, sending anonymized course queries under 140 characters."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "creditbridge_workbench",
+    "front_man": "credit_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e3a8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "creditbridge_workbench",
+        "front_man": "credit_advisor",
+        "aliases": [
+          "creditbridge_workbench",
+          "credit_advisor"
+        ],
+        "url": "creditbridge_workbench"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_transfer_state",
+      "evaluate_transfer_plan",
+      "stage_transfer_course",
+      "unstage_transfer_course",
+      "undo_last_change",
+      "lock_transfer_petition"
+    ]
+  }
+}

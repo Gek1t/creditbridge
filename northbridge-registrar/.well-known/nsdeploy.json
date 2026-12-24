@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "northbridge_registrar",
+      "front_man": "registrar_desk",
+      "aliases": [
+        "northbridge_registrar",
+        "registrar_desk"
+      ],
+      "url": "northbridge_registrar"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
